@@ -14,15 +14,26 @@ public class Validator {
     public static void validateEmail(String value, String fieldName) throws InvalidDataException {
        requireNotBlank(value,fieldName);
 
-        if(value.matches(EMAIL_REGEX)){
+        if(!value.matches(EMAIL_REGEX)){
             throw new InvalidDataException(fieldName,fieldName + " is not a valid email: " + value);
+        }
+    }
+    public static void validatePhone(String value, String fieldName) throws InvalidDataException {
+        requireNotBlank(value,fieldName);
+
+        if(!value.matches(PHONE_REGEX)){
+            throw new InvalidDataException(fieldName,fieldName + " is not a valid phone number: " + value);
         }
     }
     public static void validateAge(int age ,String fieldName) throws InvalidDataException {
 
-        if(age < MAX_AGE && age > MIN_AGE){
+        if(age < MIN_AGE && age > MAX_AGE){
             throw new InvalidDataException(fieldName,fieldName + " must be between " + MIN_AGE + " and " + MAX_AGE + ": " + age);
         }
     }
-
+    public static void requireNonNull(Object value, String fieldName) throws InvalidDataException {
+        if (value == null) {
+            throw new InvalidDataException(fieldName, fieldName + " must not be null");
+        }
+    }
 }
