@@ -5,7 +5,7 @@ import com.airtribe.meditrack.constants.Constants;
 public interface Payable {
     public double getamount();
     public default  double getAmountWithTax(){
-        return getamount() * (Constants.TAX_RATE);
+        return getamount() * (1 + Constants.TAX_RATE);
     }
 
 }

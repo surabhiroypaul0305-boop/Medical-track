@@ -1,9 +1,24 @@
 package com.airtribe.meditrack.util;
 
-public class IdGenerator {
-    private static int id = 100;
+import java.util.concurrent.atomic.AtomicInteger;
 
-    public int generatePatientId(){
-        return ++id;
+public class IdGenerator {
+
+    private static IdGenerator instance;                 // stays null until first use (lazy)
+
+    private final AtomicInteger counter = new AtomicInteger(100);
+
+    private IdGenerator() {                              // nobody else can create one
+    }
+
+    public static synchronized IdGenerator getInstance() {
+        if (instance == null) {
+            instance = new IdGenerator();
+        }
+        return instance;
+    }
+
+    public int generateId() {
+        return counter.incrementAndGet();
     }
 }
