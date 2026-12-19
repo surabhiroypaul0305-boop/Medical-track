@@ -1,8 +1,9 @@
 package com.airtribe.meditrack.entity;
 
 import com.airtribe.meditrack.constants.Constants;
+import com.airtribe.meditrack.interfaces.Payable;
 
-public abstract class Bill {
+public abstract class Bill implements Payable {
 
     private final String patientName;
     private final double billAmount;
@@ -11,7 +12,10 @@ public abstract class Bill {
         this.patientName = patientName;
         this.billAmount = billAmount;
     }
-
+    @Override
+    public double getamount() {
+        return billAmount;
+    }
     public String getPatientName() {
         return patientName;
     }

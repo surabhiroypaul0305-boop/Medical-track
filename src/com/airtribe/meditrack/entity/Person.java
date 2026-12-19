@@ -9,13 +9,14 @@ public class Person extends MedicalEntity {
     private String personMobile;
     private int age;
 
-    public Person(int id ,String personName, String personEmail, String personMobile, int age) throws InvalidDataException {
-        super(id);
-        this.personName = personName;
-        this.personEmail = personEmail;
-        this.personMobile = personMobile;
-        this.age = age;
-    }
+public Person(int id, String personName, String personEmail, String personMobile, int age)
+        throws InvalidDataException {
+    super(id);
+    setPersonName(personName);
+    setPersonEmail(personEmail);
+    setPersonMobile(personMobile);
+    setAge(age);
+}
 
     public String getPersonName() {
         return personName;

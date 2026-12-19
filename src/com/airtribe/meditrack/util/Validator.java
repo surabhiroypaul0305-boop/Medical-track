@@ -27,13 +27,18 @@ public class Validator {
     }
     public static void validateAge(int age ,String fieldName) throws InvalidDataException {
 
-        if(age < MIN_AGE && age > MAX_AGE){
+        if(age < MIN_AGE || age > MAX_AGE){
             throw new InvalidDataException(fieldName,fieldName + " must be between " + MIN_AGE + " and " + MAX_AGE + ": " + age);
         }
     }
     public static void requireNonNull(Object value, String fieldName) throws InvalidDataException {
         if (value == null) {
             throw new InvalidDataException(fieldName, fieldName + " must not be null");
+        }
+    }
+    public static void validatePercentage(double value, String fieldName) throws InvalidDataException {
+        if (Double.isNaN(value) || value < 0 || value > 100) {
+            throw new InvalidDataException(fieldName, fieldName + " must be between 0 and 100: " + value);
         }
     }
 }

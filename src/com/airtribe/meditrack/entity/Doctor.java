@@ -4,23 +4,29 @@ import com.airtribe.meditrack.exception.InvalidDataException;
 import com.airtribe.meditrack.util.Validator;
 
 public class Doctor extends Person implements Cloneable{
-    private int doctorId;
-    private String department;
+    private specializationEnum specialization;
 
-    public Doctor(int id, String personName, String personEmail, String personMobile, int age) throws InvalidDataException {
+    public Doctor(int id, String personName, String personEmail, String personMobile, int age,
+                  specializationEnum specialization) throws InvalidDataException {
         super(id, personName, personEmail, personMobile, age);
+        setSpecialization(specialization);
     }
 
-
-    public String getDepartment() {
-        return department;
+    public specializationEnum getSpecialization() {
+        return specialization;
     }
 
-    public void setDepartment(String department) throws InvalidDataException {
-        Validator.requireNotBlank(department,"Department");
-
-        this.department = department;
+    public void setSpecialization(specializationEnum specialization) throws InvalidDataException {
+        Validator.requireNonNull(specialization, "Specialization");
+        this.specialization = specialization;
     }
+
+    @Override
+    public void displayDetails() {
+        super.displayDetails();
+        System.out.println("Specialization: " + specialization.getSpecializationDesc());
+    }
+
     @Override
     public Doctor clone() {
         try {

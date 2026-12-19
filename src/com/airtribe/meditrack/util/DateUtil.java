@@ -19,7 +19,7 @@ public class DateUtil {
             return LocalDateTime.parse(text.trim(), DATE_TIME_FORMAT);
         } catch (DateTimeParseException e) {
             throw new InvalidDataException("Date and time",
-                    "Invalid date and time '" + text + "'. Expected yyyy-MM-dd HH:mm");
+                    "Invalid date and time '" + text + "'. Expected yyyy-MM-dd HH:mm",e);
         }
     }
 

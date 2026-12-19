@@ -65,6 +65,11 @@ public class Patient extends Person implements Cloneable{
             throw new AssertionError(e);
         }
     }
+    public void addMedicalHistory(String entry) throws InvalidDataException {
+        Validator.requireNotBlank(entry, "Medical history entry");
+        medicalHistory.add(entry);
+    }
+
     @Override
     public void displayDetails() {
         super.displayDetails();
